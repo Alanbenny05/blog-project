@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Incredible India – Travel Blog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+header {
+    background: linear-gradient(to right, #ff512f, #f09819);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.6rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin: 0 0 8px;
+    color: #ff512f;
+}
+
+.detail-page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.detail-page img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    padding: 12px 25px;
+    background: #ff512f;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 20px;
+}
+
+footer {
+    background: #222;
+    color: #bbb;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇮🇳 Incredible India</h1>
+<p>Top Travel Destinations of India</p>
+</header>
+
+<div class="container" id="homePage"></div>
+<div class="detail-page" id="detailPage" style="display:none;"></div>
+
+<footer>
+<p>© 2026 Incredible India Travel Blog</p>
+</footer>
+
+<script>
+const places = {
+  taj: {
+    name: "Taj Mahal, Agra",
+    img: "https://images.unsplash.com/photo-1587135941948-670b381f08ce",
+    desc: "Iconic white marble monument and one of the Seven Wonders of the World."
+  },
+  redfort: {
+    name: "Red Fort, Delhi",
+    img: "https://images.unsplash.com/photo-1600334129128-685c5582fd35",
+    desc: "A historic fort symbolizing the Mughal dynasty."
+  },
+  qutub: {
+    name: "Qutub Minar, Delhi",
+    img: "https://images.unsplash.com/photo-1597047084897-51e81819a499",
+    desc: "UNESCO World Heritage Site and tallest brick minaret."
+  },
+  jaipur: {
+    name: "Amer Fort & Hawa Mahal, Jaipur",
+    img: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33",
+    desc: "Famous for Rajput architecture and royal palaces."
+  },
+  golden: {
+    name: "Golden Temple, Amritsar",
+    img: "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16",
+    desc: "The holiest Sikh shrine, known for its golden facade."
+  },
+  ajanta: {
+    name: "Ajanta & Ellora Caves",
+    img: "https://images.unsplash.com/photo-1623912475503-7f8b3c6e7c3d",
+    desc: "Ancient rock-cut Buddhist, Hindu, and Jain caves."
+  },
+  mysore: {
+    name: "Mysore Palace",
+    img: "https://images.unsplash.com/photo-1600607688969-a5bfcd646154",
+    desc: "A magnificent royal palace in Karnataka."
+  },
+  ladakh: {
+    name: "Ladakh",
+    img: "https://images.unsplash.com/photo-1548013146-72479768bada",
+    desc: "High-altitude landscapes, monasteries, and trekking."
+  },
+  manali: {
+    name: "Manali",
+    img: "https://images.unsplash.com/photo-1612544409025-d65c4e44f7b5",
+    desc: "Scenic valleys, snow, and adventure sports."
+  },
+  srinagar: {
+    name: "Srinagar & Gulmarg",
+    img: "https://images.unsplash.com/photo-1598091383021-15ddea10925d",
+    desc: "Houseboats, Dal Lake, and snow-covered slopes."
+  },
+  darjeeling: {
+    name: "Darjeeling",
+    img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957",
+    desc: "Tea gardens and Himalayan mountain views."
+  },
+  shillong: {
+    name: "Shillong",
+    img: "https://images.unsplash.com/photo-1621337204972-44f97b93f33e",
+    desc: "Scotland of the East, waterfalls and greenery."
+  },
+  goa: {
+    name: "Goa",
+    img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+    desc: "Beaches, nightlife, and Portuguese heritage."
+  },
+  kerala: {
+    name: "Kerala Backwaters",
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+    desc: "Houseboats, tea plantations, and serene nature."
+  },
+  andaman: {
+    name: "Andaman & Nicobar Islands",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    desc: "White sand beaches, coral reefs, and water sports."
+  },
+  varanasi: {
+    name: "Varanasi",
+    img: "https://images.unsplash.com/photo-1561359313-0639aad49ca6",
+    desc: "Spiritual city with ghats along the Ganges."
+  },
+  rishikesh: {
+    name: "Rishikesh & Haridwar",
+    img: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220",
+    desc: "Yoga, meditation, and spiritual gatherings."
+  },
+  tirupati: {
+    name: "Tirupati",
+    img: "https://images.unsplash.com/photo-1625125939942-0a5c5c8c89e6",
+    desc: "Home to the famous Venkateswara Temple."
+  },
+  corbett: {
+    name: "Jim Corbett National Park",
+    img: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087",
+    desc: "Famous for tiger safaris and wildlife."
+  },
+  jaisalmer: {
+    name: "Jaisalmer",
+    img: "https://images.unsplash.com/photo-1600359754864-1f1ad8e4c84a",
+    desc: "Desert camping, forts, and sand dunes."
+  },
+  rann: {
+    name: "Rann of Kutch",
+    img: "https://images.unsplash.com/photo-1600672409976-6d5d1eeb7b0e",
+    desc: "Vast white salt desert in Gujarat."
+  }
+};
+
+const home = document.getElementById("homePage");
+const detail = document.getElementById("detailPage");
+
+for (let key in places) {
+  home.innerHTML += `
+    <div class="card" onclick="openPlace('${key}')">
+      <img src="${places[key].img}">
+      <div class="card-content">
+        <h3>${places[key].name}</h3>
+        <p>${places[key].desc}</p>
+      </div>
+    </div>`;
+}
+
+function openPlace(key) {
+  history.pushState({}, "", "?place=" + key);
+  showDetail();
+}
+
+function goHome() {
+  history.pushState({}, "", location.pathname);
+  detail.style.display = "none";
+  home.style.display = "grid";
+}
+
+function showDetail() {
+  const p = new URLSearchParams(location.search).get("place");
+  if (p && places[p]) {
+    home.style.display = "none";
+    detail.style.display = "block";
+    detail.innerHTML = `
+      <img src="${places[p].img}">
+      <h2>${places[p].name}</h2>
+      <p>${places[p].desc}</p>
+      <button class="back-btn" onclick="goHome()">⬅ Back to Home</button>
+    `;
+  }
+}
+
+showDetail();
+</script>
+
+</body>
+</html>
